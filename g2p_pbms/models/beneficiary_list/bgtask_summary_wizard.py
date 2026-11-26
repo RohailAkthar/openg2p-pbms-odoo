@@ -449,6 +449,7 @@ class G2PBGTaskSummaryWizard(models.TransientModel):
         )
 
         try:
+            query_str = G2PTargetModelMapping.finalize_sql(target_registry, query_str, only_active=False)
             formatted_query = query_str % tuple(formatted_params)
             # formatted_query = formatted_query.replace('"', '\\"')
             sql_query = formatted_query

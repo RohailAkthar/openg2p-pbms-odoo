@@ -132,6 +132,7 @@ class G2PEntitlementRuleDefinition(models.Model):
             )
 
             try:
+                query_str = G2PTargetModelMapping.finalize_sql(rec.target_registry, query_str)
                 rec.sql_query = query_str % tuple(formatted_params)
                 _logger.info("Query for rule %s: %s", rec.mnemonic, rec.sql_query)
             except Exception as e:
